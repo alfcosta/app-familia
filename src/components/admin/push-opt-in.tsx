@@ -66,23 +66,23 @@ export function PushOptIn() {
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-indigo-100 bg-indigo-50/70 px-4 py-3">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-indigo-200/70 bg-gradient-to-r from-indigo-50/90 to-violet-50/70 px-4 py-3.5">
       <div>
-        <p className="text-xs font-bold text-indigo-900">
+        <p className="text-xs font-bold text-indigo-950">
           Alertas e Resumo Diário
         </p>
-        <p className="text-xs text-indigo-700">
+        <p className="text-xs text-indigo-700/90">
           {status ??
-            "Ative as notificações para receber alertas quando uma foto for enviada."}
+            "Receba notificações instantâneas quando uma foto for enviada."}
         </p>
       </div>
       <button
         type="button"
         disabled={loading}
         onClick={handleEnablePush}
-        className="rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+        className="rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm shadow-indigo-500/20 transition hover:bg-indigo-500 active:scale-95 disabled:opacity-60"
       >
-        {loading ? "Ativando..." : "Ativar Notificações"}
+        {loading ? "Ativando..." : "Ativar Alertas"}
       </button>
     </div>
   );

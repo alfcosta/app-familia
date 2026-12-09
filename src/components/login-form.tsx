@@ -11,21 +11,21 @@ export function LoginForm({ sessionExpired }: { sessionExpired: boolean }) {
   return (
     <form action={formAction} className="space-y-4">
       {sessionExpired && !state.error && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="rounded-2xl border border-amber-200/80 bg-amber-50/90 px-4 py-3 text-xs font-medium text-amber-800">
           Sua sessão expirou. Faça login novamente para continuar.
         </div>
       )}
 
       {state.error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-2xl border border-rose-200/80 bg-rose-50/90 px-4 py-3 text-xs font-medium text-rose-700">
           {state.error}
         </div>
       )}
 
-      <div>
+      <div className="space-y-1.5">
         <label
           htmlFor="email"
-          className="mb-1.5 block text-sm font-medium text-slate-700"
+          className="block text-xs font-semibold uppercase tracking-wider text-slate-500"
         >
           E-mail
         </label>
@@ -35,15 +35,15 @@ export function LoginForm({ sessionExpired }: { sessionExpired: boolean }) {
           type="email"
           autoComplete="email"
           required
-          placeholder="seu@email.com"
-          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder-slate-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+          placeholder="nome@familia.com"
+          className="w-full rounded-2xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 text-sm text-slate-900 placeholder-slate-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
         />
       </div>
 
-      <div>
+      <div className="space-y-1.5">
         <label
           htmlFor="password"
-          className="mb-1.5 block text-sm font-medium text-slate-700"
+          className="block text-xs font-semibold uppercase tracking-wider text-slate-500"
         >
           Senha
         </label>
@@ -54,16 +54,16 @@ export function LoginForm({ sessionExpired }: { sessionExpired: boolean }) {
           autoComplete="current-password"
           required
           placeholder="••••••••"
-          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder-slate-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+          className="w-full rounded-2xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 text-sm text-slate-900 placeholder-slate-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
         />
       </div>
 
       <button
         type="submit"
         disabled={isPending}
-        className="w-full rounded-xl bg-indigo-600 px-4 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-2 w-full rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-3.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition hover:from-indigo-500 hover:to-violet-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {isPending ? "Entrando..." : "Entrar"}
+        {isPending ? "Entrando..." : "Entrar na conta"}
       </button>
     </form>
   );

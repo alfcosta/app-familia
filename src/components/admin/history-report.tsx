@@ -11,21 +11,33 @@ export interface HistoryItem {
 }
 
 const STATUS_BADGE: Record<SubmissionStatus, { label: string; cls: string }> = {
-  pending_review: { label: "Pendente", cls: "bg-amber-100 text-amber-800" },
-  approved: { label: "Aprovada", cls: "bg-emerald-100 text-emerald-800" },
-  partial: { label: "Parcial", cls: "bg-sky-100 text-sky-800" },
-  rejected: { label: "Não validada", cls: "bg-rose-100 text-rose-800" },
+  pending_review: {
+    label: "Pendente",
+    cls: "bg-amber-50 text-amber-700 ring-1 ring-amber-200/80",
+  },
+  approved: {
+    label: "Aprovada",
+    cls: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80",
+  },
+  partial: {
+    label: "Parcial",
+    cls: "bg-sky-50 text-sky-700 ring-1 ring-sky-200/80",
+  },
+  rejected: {
+    label: "Não validada",
+    cls: "bg-rose-50 text-rose-700 ring-1 ring-rose-200/80",
+  },
 };
 
 export function HistoryReport({ items }: { items: HistoryItem[] }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h2 className="mb-3 text-lg font-bold text-slate-900">
+    <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm">
+      <h2 className="mb-3 text-base font-bold tracking-tight text-slate-900">
         Histórico de Validações
       </h2>
 
       {items.length === 0 ? (
-        <p className="text-sm text-slate-500">
+        <p className="text-xs text-slate-500">
           Nenhuma validação registrada ainda.
         </p>
       ) : (
@@ -35,7 +47,7 @@ export function HistoryReport({ items }: { items: HistoryItem[] }) {
             return (
               <div
                 key={item.id}
-                className="flex flex-col gap-1 rounded-xl border border-slate-100 bg-slate-50 p-3.5 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-1.5 rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
                   <p className="text-sm font-semibold text-slate-900">
@@ -49,7 +61,7 @@ export function HistoryReport({ items }: { items: HistoryItem[] }) {
                 </div>
 
                 <div className="flex items-center gap-2.5">
-                  <span className="text-xs font-bold text-indigo-600">
+                  <span className="tabular-nums text-xs font-bold text-indigo-600">
                     +{item.pointsAwarded} pts
                   </span>
                   <span
